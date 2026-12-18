@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Automação - Agendamento de Vagas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- LOADING -->
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Carregando...</p>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="page-login" class="page">
+    <div class="card">
+      <h1>🤖 Automação</h1>
+      <h2>Acesse sua conta</h2>
+      <form id="form-login">
+        <input type="email" id="login-email" placeholder="E-mail" required>
+        <input type="password" id="login-senha" placeholder="Senha" required>
+        <button type="submit" class="btn-primary">Entrar</button>
+      </form>
+      <button class="btn-link" onclick="showPage('page-cadastro')">Criar Conta</button>
+      <p class="secure">🔒 Conexão segura</p>
+    </div>
+  </div>
+
+  <!-- CADASTRO -->
+  <div id="page-cadastro" class="page hidden">
+    <div class="card">
+      <h1>🤖 Automação</h1>
+      <h2>Crie sua conta</h2>
+      <form id="form-cadastro">
+        <input type="text" id="cad-nome" placeholder="Nome" required>
+        <input type="email" id="cad-email" placeholder="E-mail" required>
+        <input type="password" id="cad-senha" placeholder="Senha" required minlength="6">
+        <input type="password" id="cad-confirma" placeholder="Confirmar Senha" required>
+        <button type="submit" class="btn-primary">Criar Conta</button>
+      </form>
+      <button class="btn-link" onclick="showPage('page-login')">Voltar para Login</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="page-dashboard" class="page hidden">
+    <nav>
+      <span class="nav-title">🤖 Automação</span>
+      <div class="nav-links">
+        <button class="nav-btn active" onclick="showTab('tab-vagas', this)">Vagas</button>
+        <button class="nav-btn" onclick="showTab('tab-minhas', this)">Minhas Reservas</button>
+        <button class="nav-btn" onclick="logout()">Sair</button>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2 id="welcome-msg">Seja bem-vindo!</h2>
+
+      <!-- Tab Vagas -->
+      <div id="tab-vagas" class="tab">
+        <h3>📋 Vagas Disponíveis</h3>
+        <div id="lista-vagas" class="lista">
+          <p class="empty">Nenhuma vaga disponível no momento.</p>
+        </div>
+      </div>
+
+      <!-- Tab Minhas Reservas -->
+      <div id="tab-minhas" class="tab hidden">
+        <h3>✅ Minhas Reservas</h3>
+        <div id="lista-reservas" class="lista">
+          <p class="empty">Nenhuma reserva encontrada.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div id="page-admin" class="page hidden">
+    <nav>
+      <span class="nav-title">🤖 Admin</span>
+      <div class="nav-links">
+        <button class="nav-btn" onclick="showPage('page-dashboard')">Dashboard</button>
+        <button class="nav-btn" onclick="logout()">Sair</button>
+      </div>
+    </nav>
+    <div class="container">
+      <h2>Painel Administrativo</h2>
+      <div class="card">
+        <h3>Criar Nova Vaga</h3>
+        <form id="form-vaga">
+          <input type="text" id="vaga-titulo" placeholder="Título da vaga" required>
+          <input type="text" id="vaga-descricao" placeholder="Descrição" required>
+          <input type="text" id="vaga-local" placeholder="Local" required>
+          <input type="number" id="vaga-limite" placeholder="Limite de vagas" required min="1">
+          <label>Data de abertura do agendamento:</label>
+          <input type="datetime-local" id="vaga-abertura" required>
+          <button type="submit" class="btn-primary">Criar Vaga</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer>Sistema de Automação - 2026</footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
